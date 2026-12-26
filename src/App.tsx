@@ -32,6 +32,7 @@ import { useActiveSection } from './hooks/useActiveSection';
 import { Navbar } from './components/Navbar';
 import { HeroVisual } from './components/HeroVisual';
 import { Reveal } from './components/Reveal';
+import { SpotlightCard } from './components/SpotlightCard';
 import { ProjectModal } from './components/ProjectModal';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
@@ -98,7 +99,14 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#080D1B] text-white">
+    <div className="relative min-h-screen overflow-x-clip bg-[#080D1B] text-white">
+      {/* Subtle fixed ambient aurora orbs so frosted glass cards refract rich depth */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+        <div className="aurora-a absolute -left-32 top-[12%] h-[520px] w-[520px] rounded-full bg-[#2563EB]/14 blur-[140px]" />
+        <div className="aurora-b absolute -right-32 top-[44%] h-[480px] w-[480px] rounded-full bg-[#36C9FF]/10 blur-[140px]" />
+        <div className="aurora-a absolute bottom-[6%] left-[28%] h-[420px] w-[420px] rounded-full bg-[#2563EB]/11 blur-[140px]" />
+      </div>
+
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#2563EB] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
@@ -108,7 +116,7 @@ const App: React.FC = () => {
 
       <Navbar activeSection={activeSection} />
 
-      <main id="main-content">
+      <main id="main-content" className="relative z-10">
         {/* SECTION 2: HERO */}
         <section
           id="home"
@@ -133,49 +141,49 @@ const App: React.FC = () => {
           <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:py-20">
             {/* Hero Copy */}
             <div className="min-w-0 lg:col-span-7">
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-[#25334D] bg-[#10182B]/80 px-3.5 py-1.5 backdrop-blur-md">
+              <div className="glass-pill hero-enter hero-enter-1 inline-flex items-center gap-2.5 rounded-full px-3.5 py-1.5">
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#36C9FF] opacity-70 motion-reduce:animate-none" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#36C9FF]" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#36C9FF] shadow-[0_0_8px_rgba(54,201,255,0.9)]" />
                 </span>
                 <span className="text-xs font-medium tracking-wide text-slate-200">
                   Available for New Projects
                 </span>
               </div>
 
-              <h1 className="mt-6 font-display text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-[64px]">
+              <h1 className="hero-enter hero-enter-2 mt-6 font-display text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-[64px]">
                 BUILD BEYOND
                 <br />
-                <span className="bg-[linear-gradient(95deg,#FFFFFF_15%,#36C9FF_68%,#2563EB_100%)] bg-clip-text text-transparent">
+                <span className="text-gradient-animated">
                   THE ORDINARY.
                 </span>
               </h1>
 
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-[#94A3B8] sm:text-lg">
+              <p className="hero-enter hero-enter-3 mt-6 max-w-xl text-base leading-relaxed text-[#94A3B8] sm:text-lg">
                 We transform ideas into powerful digital experiences through modern website
                 development, creative design and innovative technology.
               </p>
 
-              <div className="mt-9 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+              <div className="hero-enter hero-enter-4 mt-9 flex flex-col gap-3.5 sm:flex-row sm:items-center">
                 <a
                   href="#contact"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_14px_38px_-12px_rgba(37,99,235,0.9)] transition duration-200 hover:bg-[#1D4ED8] hover:shadow-[0_16px_42px_-10px_rgba(54,201,255,0.5)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#36C9FF]"
+                  className="btn-sheen inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_14px_38px_-12px_rgba(37,99,235,0.9),inset_0_1px_0_rgba(255,255,255,0.24)] transition duration-200 hover:bg-[#1D4ED8] hover:shadow-[0_16px_44px_-10px_rgba(54,201,255,0.55)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#36C9FF]"
                 >
-                  Start a Project
+                  <span>Start a Project</span>
                   <ArrowRight className="h-4 w-4" />
                 </a>
 
                 <a
                   href="#projects"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#25334D] bg-[#10182B]/70 px-6 py-3.5 text-sm font-semibold text-slate-100 backdrop-blur-md transition duration-200 hover:border-[#36C9FF]/50 hover:bg-[#10182B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#36C9FF]"
+                  className="glass-pill inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold text-slate-100 transition duration-200 hover:border-[#36C9FF]/50 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#36C9FF]"
                 >
-                  Explore Our Work
+                  <span>Explore Our Work</span>
                   <ArrowUpRight className="h-4 w-4 text-[#36C9FF]" />
                 </a>
               </div>
 
               {/* Subtle discipline indicators (factual, no invented metrics) */}
-              <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#25334D]/70 pt-6 text-xs font-medium tracking-wide text-[#94A3B8]">
+              <div className="hero-enter hero-enter-5 mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/10 pt-6 text-xs font-medium tracking-wide text-[#94A3B8]">
                 <span className="flex items-center gap-2">
                   <span className="h-1 w-1 rounded-full bg-[#36C9FF]" />
                   Website Development
@@ -231,8 +239,8 @@ const App: React.FC = () => {
             <div className="mt-14 grid gap-6 md:grid-cols-3">
               {VALUES.map((item, idx) => (
                 <Reveal key={item.title} delay={idx * 80}>
-                  <article className="glass-card glass-card-hover flex h-full flex-col rounded-2xl p-6 sm:p-7">
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#25334D] bg-[#080D1B] text-[#36C9FF]">
+                  <SpotlightCard className="group flex h-full flex-col rounded-2xl p-6 sm:p-7">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-[#080D1B]/70 text-[#36C9FF] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition duration-300 group-hover:scale-105 group-hover:border-[#36C9FF]/45 group-hover:shadow-[0_0_24px_-6px_rgba(54,201,255,0.65)]">
                       {renderValueIcon(item.icon)}
                     </span>
                     <h3 className="mt-5 font-display text-xl font-bold text-white">
@@ -241,7 +249,7 @@ const App: React.FC = () => {
                     <p className="mt-2.5 text-sm leading-relaxed text-[#94A3B8]">
                       {item.description}
                     </p>
-                  </article>
+                  </SpotlightCard>
                 </Reveal>
               ))}
             </div>
@@ -276,13 +284,13 @@ const App: React.FC = () => {
             <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {SERVICES.map((service, idx) => (
                 <Reveal key={service.id} delay={idx * 60}>
-                  <article className="glass-card glass-card-hover group flex h-full flex-col rounded-2xl p-6 sm:p-7">
+                  <SpotlightCard className="group flex h-full flex-col rounded-2xl p-6 sm:p-7">
                     <div className="flex items-start justify-between gap-3">
-                      <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#25334D] bg-[#080D1B] text-[#36C9FF] transition group-hover:border-[#36C9FF]/50 group-hover:shadow-[0_0_24px_-6px_rgba(54,201,255,0.65)]">
+                      <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-[#080D1B]/70 text-[#36C9FF] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition duration-300 group-hover:scale-105 group-hover:border-[#36C9FF]/50 group-hover:shadow-[0_0_26px_-6px_rgba(54,201,255,0.75)]">
                         {renderServiceIcon(service.icon)}
                       </span>
                       {service.badge && (
-                        <span className="inline-flex shrink-0 items-center rounded-full border border-[#36C9FF]/30 bg-[#36C9FF]/10 px-2.5 py-1 text-[10.5px] font-semibold tracking-wide text-[#36C9FF]">
+                        <span className="inline-flex shrink-0 items-center rounded-full border border-[#36C9FF]/35 bg-[#36C9FF]/12 px-2.5 py-1 text-[10.5px] font-semibold tracking-wide text-[#36C9FF] backdrop-blur-md">
                           {service.badge}
                         </span>
                       )}
@@ -295,15 +303,15 @@ const App: React.FC = () => {
                       {service.description}
                     </p>
 
-                    <ul className="mt-5 space-y-2 border-t border-[#25334D]/70 pt-4 text-xs text-slate-300">
+                    <ul className="mt-5 space-y-2 border-t border-white/10 pt-4 text-xs text-slate-300">
                       {service.highlights.map((highlight) => (
                         <li key={highlight} className="flex items-center gap-2">
-                          <span className="h-1 w-1 shrink-0 rounded-full bg-[#2563EB]" />
+                          <span className="h-1 w-1 shrink-0 rounded-full bg-[#36C9FF]" />
                           <span>{highlight}</span>
                         </li>
                       ))}
                     </ul>
-                  </article>
+                  </SpotlightCard>
                 </Reveal>
               ))}
             </div>
@@ -344,14 +352,14 @@ const App: React.FC = () => {
                   delay={idx * 80}
                   className={idx === PROJECTS.length - 1 ? 'md:col-span-2 lg:col-span-1' : ''}
                 >
-                  <article
-                    className={`glass-card glass-card-hover group flex h-full flex-col overflow-hidden rounded-2xl ${
+                  <SpotlightCard
+                    className={`group flex h-full flex-col overflow-hidden rounded-2xl ${
                       idx === PROJECTS.length - 1 ? 'md:grid md:grid-cols-2 lg:flex lg:flex-col' : ''
                     }`}
                   >
                     {/* Project Visual */}
                     <div
-                      className={`relative aspect-video overflow-hidden border-b border-[#25334D] bg-[#080D1B] ${
+                      className={`relative aspect-video overflow-hidden border-b border-white/10 bg-[#080D1B] ${
                         idx === PROJECTS.length - 1
                           ? 'md:aspect-auto md:h-full md:border-b-0 md:border-r lg:aspect-video lg:h-auto lg:border-b lg:border-r-0'
                           : ''
@@ -364,9 +372,9 @@ const App: React.FC = () => {
                         decoding="async"
                         width={1344}
                         height={756}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                       />
-                      <span className="absolute left-3.5 top-3.5 rounded-full border border-[#36C9FF]/35 bg-[#080D1B]/85 px-2.5 py-1 text-[10.5px] font-semibold tracking-wide text-[#36C9FF] backdrop-blur-md">
+                      <span className="glass-pill absolute left-3.5 top-3.5 rounded-full border-[#36C9FF]/35 px-2.5 py-1 text-[10.5px] font-semibold tracking-wide text-[#36C9FF]">
                         {project.demoLabel}
                       </span>
                     </div>
@@ -388,25 +396,25 @@ const App: React.FC = () => {
                         {project.technologies.map((tech) => (
                           <span
                             key={tech}
-                            className="rounded-md border border-[#25334D] bg-[#080D1B] px-2.5 py-1 text-[11px] font-medium text-slate-300"
+                            className="rounded-md border border-white/10 bg-[#080D1B]/70 px-2.5 py-1 text-[11px] font-medium text-slate-300 backdrop-blur-sm"
                           >
                             {tech}
                           </span>
                         ))}
                       </div>
 
-                      <div className="mt-6 border-t border-[#25334D]/70 pt-4">
+                      <div className="mt-6 border-t border-white/10 pt-4">
                         <button
                           type="button"
                           onClick={() => setSelectedProject(project)}
-                          className="inline-flex w-full items-center justify-between rounded-xl border border-[#25334D] bg-[#080D1B]/80 px-4 py-2.5 text-sm font-semibold text-white transition hover:border-[#36C9FF]/50 hover:bg-[#10182B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#36C9FF]"
+                          className="btn-sheen inline-flex w-full items-center justify-between rounded-xl border border-white/12 bg-[#080D1B]/70 px-4 py-2.5 text-sm font-semibold text-white backdrop-blur-md transition duration-200 hover:border-[#36C9FF]/50 hover:bg-[#10182B]/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#36C9FF]"
                         >
                           <span>View Project</span>
-                          <ArrowUpRight className="h-4 w-4 text-[#36C9FF] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                          <ArrowUpRight className="h-4 w-4 text-[#36C9FF] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                         </button>
                       </div>
                     </div>
-                  </article>
+                  </SpotlightCard>
                 </Reveal>
               ))}
             </div>
@@ -432,21 +440,23 @@ const App: React.FC = () => {
             </Reveal>
 
             <div className="relative mt-14">
-              {/* Desktop horizontal connector line (centered on 44px badge at p-6 = 24px + 22px = 46px) */}
+              {/* Desktop horizontal connector line with animated traveling cyan beam */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute left-0 right-0 top-[46px] hidden h-px bg-[linear-gradient(90deg,transparent_0%,#25334D_12%,#2563EB_50%,#25334D_88%,transparent_100%)] lg:block"
-              />
+                className="pointer-events-none absolute left-0 right-0 top-[46px] hidden h-px overflow-hidden bg-[linear-gradient(90deg,transparent_0%,#25334D_12%,#2563EB_50%,#25334D_88%,transparent_100%)] lg:block"
+              >
+                <div className="process-beam h-full w-1/4 bg-[linear-gradient(90deg,transparent,#36C9FF,#FFFFFF,#36C9FF,transparent)] shadow-[0_0_12px_rgba(54,201,255,0.9)]" />
+              </div>
 
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
                 {PROCESS_STEPS.map((step, idx) => (
                   <Reveal key={step.number} delay={idx * 80}>
-                    <div className="glass-card glass-card-hover relative flex h-full flex-col rounded-2xl p-6">
+                    <SpotlightCard as="div" className="group flex h-full flex-col rounded-2xl p-6">
                       <div className="flex items-center gap-3">
-                        <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#36C9FF]/35 bg-[#080D1B] font-display text-sm font-bold text-[#36C9FF]">
+                        <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#36C9FF]/35 bg-[#080D1B]/80 font-display text-sm font-bold text-[#36C9FF] shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] transition duration-300 group-hover:border-[#36C9FF]/70 group-hover:shadow-[0_0_22px_-6px_rgba(54,201,255,0.75)]">
                           {step.number}
                         </span>
-                        <span className="h-px flex-1 bg-[#25334D] lg:hidden" />
+                        <span className="h-px flex-1 bg-white/10 lg:hidden" />
                       </div>
                       <h3 className="mt-5 font-display text-lg font-bold tracking-wider text-white">
                         {step.title}
@@ -454,7 +464,7 @@ const App: React.FC = () => {
                       <p className="mt-2.5 text-sm leading-relaxed text-[#94A3B8]">
                         {step.description}
                       </p>
-                    </div>
+                    </SpotlightCard>
                   </Reveal>
                 ))}
               </div>
@@ -485,8 +495,8 @@ const App: React.FC = () => {
             <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {BENEFITS.map((benefit, idx) => (
                 <Reveal key={benefit.title} delay={idx * 70}>
-                  <article className="glass-card glass-card-hover flex h-full flex-col rounded-2xl p-6">
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#25334D] bg-[#080D1B] text-[#36C9FF]">
+                  <SpotlightCard className="group flex h-full flex-col rounded-2xl p-6">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-[#080D1B]/70 text-[#36C9FF] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition duration-300 group-hover:scale-105 group-hover:border-[#36C9FF]/45 group-hover:shadow-[0_0_24px_-6px_rgba(54,201,255,0.65)]">
                       {renderBenefitIcon(benefit.icon)}
                     </span>
                     <h3 className="mt-5 font-display text-lg font-bold text-white">
@@ -495,7 +505,7 @@ const App: React.FC = () => {
                     <p className="mt-2.5 text-sm leading-relaxed text-[#94A3B8]">
                       {benefit.description}
                     </p>
-                  </article>
+                  </SpotlightCard>
                 </Reveal>
               ))}
             </div>
@@ -506,14 +516,14 @@ const App: React.FC = () => {
         <section className="relative border-t border-[#25334D]/60 py-20 sm:py-24 lg:py-28">
           <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal>
-              <div className="relative overflow-hidden rounded-3xl border border-[#25334D] bg-[linear-gradient(135deg,rgba(16,24,43,0.95)_0%,rgba(8,13,27,0.98)_100%)] px-6 py-16 text-center shadow-[0_28px_80px_-28px_rgba(37,99,235,0.45)] sm:px-12 sm:py-20">
+              <div className="glass-card relative overflow-hidden rounded-3xl border-white/15 px-6 py-16 text-center shadow-[0_32px_90px_-28px_rgba(37,99,235,0.5),inset_0_1px_0_rgba(255,255,255,0.14)] sm:px-12 sm:py-20">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-24 left-1/2 h-[280px] w-[520px] -translate-x-1/2 rounded-full bg-[#2563EB]/22 blur-[100px]"
+                  className="aurora-a pointer-events-none absolute -top-24 left-1/2 h-[300px] w-[540px] -translate-x-1/2 rounded-full bg-[#2563EB]/28 blur-[100px]"
                 />
                 <div
                   aria-hidden="true"
-                  className="digital-grid pointer-events-none absolute inset-0 opacity-[0.22]"
+                  className="digital-grid grid-drift pointer-events-none absolute inset-0 opacity-[0.28]"
                 />
 
                 <div className="relative z-10 mx-auto max-w-3xl">
@@ -529,9 +539,9 @@ const App: React.FC = () => {
                   <div className="mt-9">
                     <a
                       href="#contact"
-                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-7 py-4 text-sm font-semibold text-white shadow-[0_14px_40px_-10px_rgba(37,99,235,0.9)] transition duration-200 hover:bg-[#1D4ED8] hover:shadow-[0_16px_44px_-10px_rgba(54,201,255,0.55)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#36C9FF]"
+                      className="btn-sheen inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-7 py-4 text-sm font-semibold text-white shadow-[0_14px_40px_-10px_rgba(37,99,235,0.9),inset_0_1px_0_rgba(255,255,255,0.25)] transition duration-200 hover:bg-[#1D4ED8] hover:shadow-[0_18px_46px_-10px_rgba(54,201,255,0.6)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#36C9FF]"
                     >
-                      Let&apos;s Build Together
+                      <span>Let&apos;s Build Together</span>
                       <ArrowRight className="h-4 w-4" />
                     </a>
                   </div>

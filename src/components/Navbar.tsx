@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { NAV_ITEMS } from '../data/siteData';
 import { Logo } from './Logo';
+import { ScrollProgress } from './ScrollProgress';
 
 interface NavbarProps {
   activeSection: string;
@@ -52,7 +53,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
         scrolled || mobileOpen
-          ? 'border-b border-[#25334D]/80 bg-[#080D1B]/88 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.4)]'
+          ? 'border-b border-white/10 bg-[#080D1B]/72 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_14px_44px_rgba(0,0,0,0.48),inset_0_-1px_0_rgba(54,201,255,0.06)]'
           : 'border-b border-transparent bg-transparent'
       }`}
     >
@@ -96,9 +97,9 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
         <div className="flex items-center gap-3">
           <a
             href="#contact"
-            className="hidden items-center justify-center rounded-xl bg-[#2563EB] px-4.5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_28px_-10px_rgba(37,99,235,0.85)] transition duration-200 hover:bg-[#1D4ED8] hover:shadow-[0_12px_32px_-8px_rgba(54,201,255,0.5)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#36C9FF] lg:inline-flex"
+            className="btn-sheen hidden items-center justify-center rounded-xl bg-[#2563EB] px-4.5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_28px_-10px_rgba(37,99,235,0.85),inset_0_1px_0_rgba(255,255,255,0.25)] transition duration-200 hover:bg-[#1D4ED8] hover:shadow-[0_14px_34px_-8px_rgba(54,201,255,0.55)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#36C9FF] lg:inline-flex"
           >
-            Let&apos;s Talk
+            <span>Let&apos;s Talk</span>
           </a>
 
           <button
@@ -157,6 +158,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
           </a>
         </nav>
       </div>
+      <ScrollProgress />
     </header>
   );
 };

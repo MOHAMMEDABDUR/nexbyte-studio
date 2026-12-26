@@ -17,6 +17,7 @@ import {
   STUDIO_CONTACT,
 } from '../data/siteData';
 import { Reveal } from './Reveal';
+import { SpotlightCard } from './SpotlightCard';
 
 interface ContactSectionProps {
   selectedProjectType: string;
@@ -205,11 +206,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
           {/* Left: Direct Contact Channels */}
           <Reveal className="lg:col-span-5" delay={60}>
             <div className="space-y-4">
-              <a
+              <SpotlightCard
+                as="a"
                 href={`mailto:${STUDIO_CONTACT.email}`}
-                className="glass-card glass-card-hover group flex items-start gap-4 rounded-2xl p-5"
+                className="group flex items-start gap-4 rounded-2xl p-5"
               >
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#25334D] bg-[#080D1B] text-[#36C9FF] transition group-hover:border-[#36C9FF]/50">
+                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#080D1B]/70 text-[#36C9FF] transition duration-300 group-hover:scale-105 group-hover:border-[#36C9FF]/50 group-hover:shadow-[0_0_20px_-6px_rgba(54,201,255,0.7)]">
                   <Mail className="h-5 w-5" />
                 </span>
                 <div className="min-w-0 flex-1">
@@ -224,17 +226,18 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   </p>
                 </div>
                 <ExternalLink className="mt-1 h-4 w-4 shrink-0 text-slate-500 transition group-hover:text-[#36C9FF]" />
-              </a>
+              </SpotlightCard>
 
-              <a
+              <SpotlightCard
+                as="a"
                 href={`https://wa.me/${STUDIO_CONTACT.whatsappNumber}?text=${encodeURIComponent(
                   'Hi NexByte Studio, I would like to discuss a digital project.'
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="glass-card glass-card-hover group flex items-start gap-4 rounded-2xl p-5"
+                className="group flex items-start gap-4 rounded-2xl p-5"
               >
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#25334D] bg-[#080D1B] text-[#36C9FF] transition group-hover:border-[#36C9FF]/50">
+                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#080D1B]/70 text-[#36C9FF] transition duration-300 group-hover:scale-105 group-hover:border-[#36C9FF]/50 group-hover:shadow-[0_0_20px_-6px_rgba(54,201,255,0.7)]">
                   <MessageCircle className="h-5 w-5" />
                 </span>
                 <div className="min-w-0 flex-1">
@@ -249,15 +252,16 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   </p>
                 </div>
                 <ExternalLink className="mt-1 h-4 w-4 shrink-0 text-slate-500 transition group-hover:text-[#36C9FF]" />
-              </a>
+              </SpotlightCard>
 
-              <a
+              <SpotlightCard
+                as="a"
                 href={STUDIO_CONTACT.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="glass-card glass-card-hover group flex items-start gap-4 rounded-2xl p-5"
+                className="group flex items-start gap-4 rounded-2xl p-5"
               >
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#25334D] bg-[#080D1B] text-[#36C9FF] transition group-hover:border-[#36C9FF]/50">
+                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#080D1B]/70 text-[#36C9FF] transition duration-300 group-hover:scale-105 group-hover:border-[#36C9FF]/50 group-hover:shadow-[0_0_20px_-6px_rgba(54,201,255,0.7)]">
                   <Linkedin className="h-5 w-5" />
                 </span>
                 <div className="min-w-0 flex-1">
@@ -272,9 +276,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   </p>
                 </div>
                 <ExternalLink className="mt-1 h-4 w-4 shrink-0 text-slate-500 transition group-hover:text-[#36C9FF]" />
-              </a>
+              </SpotlightCard>
 
-              <div className="rounded-2xl border border-[#25334D] bg-[#10182B]/55 p-5">
+              <div className="glass-card rounded-2xl p-5">
                 <div className="flex items-start gap-3">
                   <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#36C9FF]" />
                   <div>
@@ -467,10 +471,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
                 <button
                   type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_14px_34px_-12px_rgba(37,99,235,0.85)] transition hover:bg-[#1D4ED8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#36C9FF]"
+                  className="btn-sheen inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_14px_34px_-12px_rgba(37,99,235,0.85),inset_0_1px_0_rgba(255,255,255,0.22)] transition hover:bg-[#1D4ED8] hover:shadow-[0_16px_40px_-10px_rgba(54,201,255,0.5)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#36C9FF]"
                 >
                   <Send className="h-4 w-4" />
-                  Prepare Enquiry
+                  <span>Prepare Enquiry</span>
                 </button>
               </form>
 
@@ -479,7 +483,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 <div
                   role="status"
                   aria-live="polite"
-                  className="mt-6 rounded-xl border border-[#36C9FF]/35 bg-[#080D1B]/95 p-5"
+                  className="modal-panel-in mt-6 rounded-xl border border-[#36C9FF]/40 bg-[#080D1B]/80 p-5 backdrop-blur-xl shadow-[0_14px_36px_-14px_rgba(54,201,255,0.25),inset_0_1px_0_rgba(255,255,255,0.08)]"
                 >
                   <div className="flex items-start gap-3">
                     <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#36C9FF]" />

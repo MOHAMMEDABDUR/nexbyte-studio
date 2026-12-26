@@ -78,13 +78,13 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
         onClick={onClose}
         tabIndex={-1}
         aria-label="Close project preview"
-        className="fixed inset-0 bg-[#040812]/80 backdrop-blur-md transition-opacity"
+        className="modal-backdrop-in fixed inset-0 bg-[#040812]/78 backdrop-blur-lg"
       />
 
       {/* Modal panel */}
       <div
         ref={panelRef}
-        className="relative z-10 max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[#25334D] bg-[#10182B] shadow-[0_32px_90px_rgba(0,0,0,0.75)]"
+        className="modal-panel-in glass-card relative z-10 max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border-white/15 bg-[#0D1528]/88 shadow-[0_36px_100px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.14)]"
       >
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#25334D] bg-[#10182B]/95 px-5 py-4 backdrop-blur-md sm:px-6">
           <div className="flex flex-wrap items-center gap-2.5">
@@ -191,9 +191,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 onClose();
                 onRequestSimilar(targetType);
               }}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1D4ED8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#36C9FF]"
+              className="btn-sheen inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_12px_30px_-10px_rgba(37,99,235,0.8),inset_0_1px_0_rgba(255,255,255,0.22)] transition hover:bg-[#1D4ED8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#36C9FF]"
             >
-              Request a Similar Build
+              <span>Request a Similar Build</span>
               <ArrowRight className="h-4 w-4" />
             </button>
           </div>
