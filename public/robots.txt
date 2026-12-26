@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mohammedabdur.github.io/nexbyte-studio/sitemap.xml
